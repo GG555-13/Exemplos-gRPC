@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package ascii;
+
+service ArtStreamer {
+  rpc DownloadArt (ArtRequest) returns (stream ArtLine) {}
+}
+
+message ArtRequest {
+  string client_name = 1;
+}
+
+message ArtLine {
+  string line_content = 1;
+}

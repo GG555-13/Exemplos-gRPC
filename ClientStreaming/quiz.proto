@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package music_quiz;
+
+service QuizService {
+  rpc DiscoverGenre (stream Answer) returns (QuizResult) {}
+}
+
+message Answer {
+  string question_id = 1;
+  string user_choice = 2;
+}
+
+message QuizResult {
+  string genre = 1;
+  string description = 2;
+}

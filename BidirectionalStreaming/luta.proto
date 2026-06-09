@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package fighting_game;
+
+service FightEngine {
+  rpc MatchStream (stream PlayerInput) returns (stream GameState) {}
+}
+
+message PlayerInput {
+  string command = 1; // Ex: "frente", "tras", "soco", "chute"
+}
+
+message GameState {
+  int32 player_hp = 1;
+  int32 enemy_hp = 2;
+  float distance = 3;
+  string narrative = 4; // Ex: "Counter Hit! Dano: 15"
+  bool match_over = 5;
+}
